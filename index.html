@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+    <title>クラウドんのコピペ魔法図鑑</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap"
+        rel="stylesheet">
+    <style>
+        /* ============================================
+   RESET
+   ============================================ */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%
+        }
+
+        body {
+            font-family: 'Noto Sans JP', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #000;
+            color: #fff;
+            min-height: 100dvh;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        img {
+            display: block;
+            max-width: 100%
+        }
+
+        /* ============================================
+   LAYOUT
+   ============================================ */
+        .wrapper {
+            position: relative;
+            max-width: 480px;
+            margin: 0 auto;
+            min-height: 100dvh;
+            overflow: hidden;
+        }
+
+        /* ============================================
+   GRAIN OVERLAY
+   ============================================ */
+        .grain {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: .025;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+
+        /* ============================================
+   STARS
+   ============================================ */
+        .stars {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden
+        }
+
+        .stars i {
+            position: absolute;
+            border-radius: 50%;
+            background: #fff;
+            animation: twinkle var(--d, 4s) ease-in-out infinite alternate;
+        }
+
+        @keyframes twinkle {
+            0% {
+                opacity: .05;
+                transform: scale(.8)
+            }
+
+            100% {
+                opacity: var(--o, .35);
+                transform: scale(1)
+            }
+        }
+
+        /* ============================================
+   HERO: full-bleed visual
+   ============================================ */
+        .hero {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 4/3;
+            overflow: hidden;
+        }
+
+        .hero img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(.95) saturate(1.1);
+        }
+
+        .hero-fade {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 60%;
+            background: linear-gradient(to top, #000 0%, transparent 100%);
+        }
+
+        /* ============================================
+   IDENTITY BLOCK
+   ============================================ */
+        .identity {
+            position: relative;
+            z-index: 2;
+            margin-top: -64px;
+            padding: 0 28px;
+        }
+
+        .identity-row {
+            display: flex;
+            align-items: flex-end;
+            gap: 16px;
+        }
+
+        .avatar {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            border: 3px solid #000;
+            background: linear-gradient(135deg, #6e3cff, #ff3cae);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 34px;
+            flex-shrink: 0;
+            box-shadow: 0 0 0 2px rgba(255, 255, 255, .15);
+        }
+
+        .id-text h1 {
+            font-size: 16px;
+            font-weight: 800;
+            line-height: 1.35;
+            letter-spacing: -.02em;
+        }
+
+        .id-text .handle {
+            font-size: 11px;
+            font-weight: 500;
+            color: rgba(255, 255, 255, .4);
+            margin-top: 2px;
+            letter-spacing: .03em;
+        }
+
+        /* ============================================
+   BIO
+   ============================================ */
+        .bio {
+            padding: 0 28px;
+            margin-top: 20px;
+        }
+
+        .bio p {
+            font-size: 26px;
+            font-weight: 900;
+            line-height: 1.55;
+            letter-spacing: -.03em;
+        }
+
+        .bio p .accent {
+            background: linear-gradient(90deg, #a78bfa, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* ============================================
+   STATS
+   ============================================ */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            margin: 28px 28px 0;
+            gap: 1px;
+            background: rgba(255, 255, 255, .06);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .stat-item {
+            background: #000;
+            padding: 18px 0;
+            text-align: center;
+        }
+
+        .stat-item .val {
+            font-family: 'Inter', 'Noto Sans JP', sans-serif;
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: -.02em;
+        }
+
+        .stat-item .lbl {
+            font-size: 10px;
+            color: rgba(255, 255, 255, .35);
+            margin-top: 4px;
+            letter-spacing: .08em;
+            font-weight: 500;
+        }
+
+        /* ============================================
+   PRIMARY CTA
+   ============================================ */
+        .cta-section {
+            padding: 0 28px;
+            margin-top: 32px;
+        }
+
+        .cta-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .12em;
+            color: rgba(255, 255, 255, .35);
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+
+        .cta-label::before {
+            content: '';
+            width: 16px;
+            height: 1px;
+            background: rgba(255, 255, 255, .2);
+        }
+
+        .cta-card {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            background: linear-gradient(160deg, #1a1a2e 0%, #0d0d1a 100%);
+            border: 1px solid rgba(255, 255, 255, .06);
+            padding: 28px 24px;
+        }
+
+        .cta-card::before {
+            content: '';
+            position: absolute;
+            top: -1px;
+            left: 24px;
+            right: 24px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(167, 139, 250, .4), transparent);
+        }
+
+        .cta-card h2 {
+            font-size: 18px;
+            font-weight: 800;
+            line-height: 1.6;
+            letter-spacing: -.02em;
+        }
+
+        .cta-card h2 em {
+            font-style: normal;
+            background: linear-gradient(90deg, #c084fc, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .cta-card .desc {
+            font-size: 12px;
+            color: rgba(255, 255, 255, .4);
+            margin-top: 8px;
+            line-height: 1.6;
+        }
+
+        .cta-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            margin-top: 20px;
+            padding: 15px;
+            background: #fff;
+            color: #000;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: .02em;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: opacity .2s, transform .15s;
+        }
+
+        .cta-btn:hover {
+            opacity: .9
+        }
+
+        .cta-btn:active {
+            transform: scale(.98)
+        }
+
+        .cta-btn svg {
+            width: 16px;
+            height: 16px;
+            fill: #000;
+            flex-shrink: 0
+        }
+
+        .cta-micro {
+            text-align: center;
+            margin-top: 10px;
+            font-size: 10px;
+            color: rgba(255, 255, 255, .2);
+        }
+
+        /* ============================================
+   LINKS SECTION
+   ============================================ */
+        .links-header {
+            padding: 0 28px;
+            margin-top: 40px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .links-header::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: rgba(255, 255, 255, .06);
+        }
+
+        .links-header span {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .15em;
+            color: rgba(255, 255, 255, .25);
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .link-list {
+            padding: 12px 28px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .link-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 15px 16px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, .05);
+            background: rgba(255, 255, 255, .02);
+            transition: background .2s, border-color .2s, transform .12s;
+        }
+
+        .link-item:hover {
+            background: rgba(255, 255, 255, .05);
+            border-color: rgba(255, 255, 255, .08);
+        }
+
+        .link-item:active {
+            transform: scale(.985)
+        }
+
+        .lk-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .lk-icon svg {
+            width: 18px;
+            height: 18px;
+            fill: #fff
+        }
+
+        .lk-note {
+            background: linear-gradient(135deg, #10b981, #059669)
+        }
+
+        .lk-ig {
+            background: linear-gradient(135deg, #f59e0b, #ec4899, #8b5cf6)
+        }
+
+        .lk-threads {
+            background: #fff
+        }
+
+        .lk-threads svg {
+            fill: #000 !important
+        }
+
+        .lk-body {
+            flex: 1;
+            min-width: 0
+        }
+
+        .lk-body h3 {
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: -.01em
+        }
+
+        .lk-body p {
+            font-size: 10px;
+            color: rgba(255, 255, 255, .3);
+            margin-top: 2px
+        }
+
+        .lk-arrow {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .04);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: background .2s;
+        }
+
+        .link-item:hover .lk-arrow {
+            background: rgba(255, 255, 255, .08)
+        }
+
+        .lk-arrow svg {
+            width: 12px;
+            height: 12px;
+            fill: rgba(255, 255, 255, .3)
+        }
+
+        /* ============================================
+   FOOTER
+   ============================================ */
+        .footer {
+            padding: 40px 28px 32px;
+            text-align: center;
+        }
+
+        .footer-line {
+            width: 40px;
+            height: 1px;
+            background: rgba(255, 255, 255, .06);
+            margin: 0 auto 16px;
+        }
+
+        .footer p {
+            font-size: 10px;
+            color: rgba(255, 255, 255, .15);
+            letter-spacing: .05em;
+            font-weight: 500;
+        }
+
+        /* ============================================
+   SCROLL REVEAL
+   ============================================ */
+        [data-r] {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity .7s cubic-bezier(.16, 1, .3, 1),
+                transform .7s cubic-bezier(.16, 1, .3, 1);
+        }
+
+        [data-r].in {
+            opacity: 1;
+            transform: none
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="grain"></div>
+    <div class="stars" id="stars"></div>
+
+    <div class="wrapper">
+
+        <!-- HERO -->
+        <div class="hero" data-r>
+            <img src="header.png" alt="クラウドんファミリー" width="960" height="720">
+            <div class="hero-fade"></div>
+        </div>
+
+        <!-- IDENTITY -->
+        <div class="avatar-wrap" data-r>
+            <div class="avatar">
+                <img src="avatar.png.jpg" alt="クラウドん" style="width:100%;height:100%;object-fit:cover;border-radius:50%">
+            </div>
+            <div class="id-text">
+                <h1>クラウドんの<br>コピペ魔法図鑑</h1>
+                <div class="handle">@kuraudon.maho</div>
+            </div>
+        </div>
+
+        <!-- BIO -->
+        <div class="bio" data-r>
+            <p>コピペだけで<br><span class="accent">献立が10分</span>で決まる。</p>
+        </div>
+
+        <!-- STATS -->
+        <div class="stats" data-r>
+            <div class="stat-item">
+                <div class="num">30</div>
+                <div class="lbl">プロンプト</div>
+            </div>
+            <div class="stat-item">
+                <div class="num">10分</div>
+                <div class="lbl">で献立完成</div>
+            </div>
+            <div class="stat-item">
+                <div class="num">無料</div>
+                <div class="lbl">ダウンロード</div>
+            </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="cta-section" data-r>
+            <div class="cta-label">Free Download</div>
+            <div class="cta-card">
+                <h2>ChatGPTで使える<br><em>献立プロンプト30個</em><br>をメールでお届け</h2>
+                <p class="desc">メールアドレスを入力 → すぐにプロンプト集が届きます</p>
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSc_JxWHg7pAfUNNgOZzfB0NlxSsSCMcnWavCJYy6i4uOkm5eA/viewform?usp=dialog"
+                    class="cta-btn" target="_blank" rel="noopener">
+                    <svg viewBox="0 0 24 24">
+                        <path
+                            d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+                    </svg>
+                    無料で受け取る
+                </a>
+                <p class="cta-micro">✉️ 10秒で完了・すぐ届きます</p>
+            </div>
+        </div>
+
+        <!-- LINKS -->
+        <div class="links-header" data-r><span>Links</span></div>
+
+        <div class="link-list">
+            <a href="https://note.com/cloudon_magic/n/naa4fd137b5ea" class="link-item" data-r target="_blank"
+                rel="noopener">
+                <div class="lk-icon lk-note">
+                    <svg viewBox="0 0 24 24">
+                        <path
+                            d="M21 5c-1.11-.35-2.33-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.25-.75-2-1zm0 13.5c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V8c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5v11.5z" />
+                    </svg>
+                </div>
+                <div class="lk-body">
+                    <h3>Note 記事を読む</h3>
+                    <p>献立が10分で決まるコピペ魔法30選</p>
+                </div>
+                <div class="lk-arrow">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
+                    </svg>
+                </div>
+            </a>
+
+            <a href="https://www.instagram.com/kuraudon.maho/" class="link-item" data-r target="_blank" rel="noopener">
+                <div class="lk-icon lk-ig">
+                    <svg viewBox="0 0 24 24">
+                        <path
+                            d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5M12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10m0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z" />
+                    </svg>
+                </div>
+                <div class="lk-body">
+                    <h3>Instagram</h3>
+                    <p>最新のAI魔法をチェック</p>
+                </div>
+                <div class="lk-arrow">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
+                    </svg>
+                </div>
+            </a>
+
+            <a href="https://www.threads.net/@kuraudon.maho" class="link-item" data-r target="_blank" rel="noopener">
+                <div class="lk-icon lk-threads">
+                    <svg viewBox="0 0 24 24">
+                        <path
+                            d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.59 12c.025 3.083.718 5.496 2.057 7.164 1.432 1.784 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.96-.065-1.187.408-2.212 1.37-2.968.856-.672 2.02-1.058 3.462-1.147 1.101-.068 2.137-.034 3.108.093-.118-.58-.342-1.035-.677-1.365-.47-.463-1.2-.698-2.17-.698h-.063c-.748.005-1.378.172-1.873.496l-1.088-1.77c.76-.497 1.7-.763 2.797-.78h.094c1.504 0 2.686.444 3.513 1.32.687.727 1.128 1.7 1.312 2.894.467.143.908.32 1.318.537 1.2.636 2.099 1.58 2.6 2.727.78 1.785.835 4.61-1.264 6.664-1.8 1.763-4.012 2.535-7.16 2.558zM12.108 14.4c-1.073.066-1.895.31-2.444.726-.455.345-.664.766-.64 1.29.025.527.303.988.784 1.3.585.379 1.357.538 2.163.494 1.098-.059 1.952-.446 2.537-1.148.437-.524.744-1.26.912-2.19-.92-.15-1.897-.224-2.912-.224-.135 0-.268.001-.4.004v-.001z" />
+                    </svg>
+                </div>
+                <div class="lk-body">
+                    <h3>Threads</h3>
+                    <p>日常のAI活用をゆるく発信中</p>
+                </div>
+                <div class="lk-arrow">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
+                    </svg>
+                </div>
+            </a>
+        </div>
+
+        <!-- FOOTER -->
+        <footer class="footer" data-r>
+            <div class="footer-line"></div>
+            <p>© クラウドんアカデミー</p>
+        </footer>
+
+    </div>
+
+    <script>
+        const o = new IntersectionObserver(e => {
+            e.forEach(i => {
+                if (i.isIntersecting) { i.target.classList.add('in'); o.unobserve(i.target) }
+            })
+        }, { threshold: .1, rootMargin: '0px 0px -40px 0px' });
+        document.querySelectorAll('[data-r]').forEach((e, i) => {
+            e.style.transitionDelay = i * .06 + 's';
+            o.observe(e);
+        });
+
+        // Stars
+        const s = document.getElementById('stars');
+        for (let i = 0; i < 60; i++) {
+            const d = document.createElement('i');
+            const sz = Math.random() * 2 + .5;
+            d.style.cssText = `width:${sz}px;height:${sz}px;left:${Math.random() * 100}%;top:${Math.random() * 100}%;--d:${Math.random() * 5 + 3}s;--o:${Math.random() * .25 + .1};animation-delay:${Math.random() * 5}s`;
+            s.appendChild(d);
+        }
+    </script>
+</body>
+
+</html>
