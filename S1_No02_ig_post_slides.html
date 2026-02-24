@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>買い物リスト錬成 - Instagram投稿スライド</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      background: #111;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      padding: 32px 16px;
+    }
+
+    .label {
+      color: #888;
+      font-size: 13px;
+      text-align: center;
+      margin-bottom: 4px;
+    }
+
+    .placeholder-info {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: rgba(255, 255, 255, 0.1);
+      font-size: 80px;
+      font-weight: 900;
+      white-space: nowrap;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── 共通スライドベース ── */
+    .slide {
+      width: 540px;
+      height: 675px;
+      /* 4:5 @ 540px */
+      position: relative;
+      overflow: hidden;
+      border-radius: 12px;
+      box-shadow: 0 8px 40px rgba(0, 0, 0, 0.7);
+    }
+
+    /* ══════════════════════════
+       SLIDE 1：表紙
+    ══════════════════════════ */
+    .slide-cover {
+      background: linear-gradient(rgba(13, 8, 40, 0.4), rgba(13, 8, 40, 0.4)), url('買い物リスト錬成.jpg');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 36px;
+    }
+
+    .cover-badge {
+      background: linear-gradient(90deg, #c9973a, #f0c96a, #c9973a);
+      color: #1a0d00;
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      padding: 6px 20px;
+      border-radius: 999px;
+      margin-bottom: 28px;
+    }
+
+    .cover-magic-no {
+      font-size: 17px;
+      font-weight: 700;
+      color: #c9973a;
+      letter-spacing: 0.1em;
+      margin-bottom: 12px;
+    }
+
+    .cover-title {
+      font-size: 48px;
+      font-weight: 900;
+      color: #ffffff;
+      text-align: center;
+      line-height: 1.25;
+      margin-bottom: 20px;
+      text-shadow: 0 2px 20px rgba(200, 151, 58, 0.4);
+    }
+
+    .cover-sub {
+      font-size: 16px;
+      color: #c8b8f0;
+      text-align: center;
+      line-height: 1.7;
+      margin-bottom: 36px;
+    }
+
+    .cover-handle {
+      font-size: 13px;
+      color: #8877bb;
+      letter-spacing: 0.05em;
+    }
+
+    /* 星のデコ */
+    .stars {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .star {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      background: #fff;
+      border-radius: 50%;
+      opacity: 0.4;
+    }
+
+    /* ══════════════════════════
+       SLIDE 2〜4：ステップカード
+    ══════════════════════════ */
+    .slide-step {
+      background: linear-gradient(160deg, #1a1040 0%, #0d0828 60%, #180d36 100%);
+      display: flex;
+      flex-direction: column;
+      padding: 0;
+    }
+
+    .step-header {
+      background: linear-gradient(90deg, #1e0e50, #2a1260);
+      border-bottom: 1px solid rgba(201, 151, 58, 0.3);
+      padding: 20px 32px 16px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .step-num {
+      font-size: 56px;
+      font-weight: 900;
+      color: #c9973a;
+      line-height: 1;
+      font-style: italic;
+    }
+
+    .step-heading {
+      font-size: 22px;
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1.3;
+    }
+
+    .step-body {
+      flex: 1;
+      padding: 32px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .step-desc {
+      font-size: 17px;
+      color: #d8cff0;
+      line-height: 1.8;
+    }
+
+    .step-tip {
+      background: rgba(201, 151, 58, 0.1);
+      border-left: 4px solid #c9973a;
+      border-radius: 0 8px 8px 0;
+      padding: 16px 20px;
+    }
+
+    .step-tip-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #c9973a;
+      letter-spacing: 0.1em;
+      margin-bottom: 8px;
+    }
+
+    .step-tip-text {
+      font-size: 15px;
+      color: #f0e8d0;
+      line-height: 1.7;
+    }
+
+    .step-example {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 8px;
+      padding: 16px 20px;
+    }
+
+    .step-example p {
+      font-size: 14px;
+      color: #b8a8e0;
+      line-height: 1.75;
+    }
+
+    .step-footer {
+      padding: 16px 32px;
+      border-top: 1px solid rgba(201, 151, 58, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .step-footer-brand {
+      font-size: 12px;
+      color: #6655aa;
+    }
+
+    .step-footer-nav {
+      font-size: 12px;
+      color: #c9973a;
+    }
+
+    /* ══════════════════════════
+       SLIDE 5：まとめ
+    ══════════════════════════ */
+    .slide-summary {
+      background: linear-gradient(160deg, #1a1040 0%, #0d0828 60%, #180d36 100%);
+      display: flex;
+      flex-direction: column;
+      padding: 0;
+    }
+
+    .summary-header {
+      background: linear-gradient(90deg, #c9973a, #f0c96a, #c9973a);
+      padding: 18px 32px;
+      text-align: center;
+    }
+
+    .summary-header p {
+      font-size: 16px;
+      font-weight: 900;
+      color: #1a0d00;
+      letter-spacing: 0.06em;
+    }
+
+    .summary-body {
+      flex: 1;
+      padding: 36px 36px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .summary-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .summary-icon {
+      font-size: 28px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .summary-text {
+      font-size: 17px;
+      color: #d8cff0;
+      line-height: 1.7;
+    }
+
+    .summary-cta {
+      background: linear-gradient(90deg, #2a1260, #1a0840);
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .cta-line {
+      font-size: 15px;
+      color: #c8b8f0;
+      line-height: 1.6;
+    }
+
+    .cta-line span {
+      color: #f0c96a;
+      font-weight: 700;
+    }
+
+    .summary-footer {
+      padding: 14px 32px;
+      border-top: 1px solid rgba(201, 151, 58, 0.15);
+      text-align: center;
+      font-size: 12px;
+      color: #6655aa;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ────────────────────────────────
+    SLIDE 1 / 表紙
+  ──────────────────────────────── -->
+  <p class="label">SLIDE 1 / 表紙</p>
+  <div class="slide slide-cover">
+    <div class="stars">
+      <div class="star" style="top:8%;left:12%"></div>
+      <div class="star" style="top:15%;left:80%;width:2px;height:2px;opacity:.6"></div>
+      <div class="star" style="top:22%;left:55%;opacity:.3"></div>
+      <div class="star" style="top:5%;left:45%"></div>
+      <div class="star" style="top:30%;left:90%;opacity:.5"></div>
+      <div class="star" style="top:60%;left:5%;opacity:.3"></div>
+      <div class="star" style="top:75%;left:92%;width:2px;height:2px"></div>
+      <div class="star" style="top:88%;left:30%;opacity:.4"></div>
+      <div class="star" style="top:92%;left:65%;width:2px;height:2px;opacity:.5"></div>
+    </div>
+    <div class="cover-badge" style="position:relative; z-index:1;">✨ AIプロンプト活用術</div>
+    <div class="cover-magic-no" style="position:relative; z-index:1;">魔法 No.2</div>
+    <div class="cover-title" style="position:relative; z-index:1;">買い物リスト<br>錬成</div>
+    <div class="cover-sub" style="position:relative; z-index:1;">
+      冷蔵庫の残り＋予算＋人数を入れるだけ。<br>AIが3日分の献立＋売り場別リストを<br>一発で作ってくれる🛒✨</div>
+    <div class="cover-handle" style="position:relative; z-index:1;">@kuraudon.maho</div>
+  </div>
+
+  <!-- ────────────────────────────────
+    SLIDE 2 / ステップ1
+  ──────────────────────────────── -->
+  <p class="label">SLIDE 2 / ステップ1</p>
+  <div class="slide slide-step">
+    <div class="step-header">
+      <div class="step-num">01</div>
+      <div class="step-heading">ChatGPTに<br>家族構成を伝える</div>
+    </div>
+    <div class="step-body">
+      <div class="step-desc">
+        人数・年齢・好き嫌いを<br>最初に1回だけ入力すればOK
+      </div>
+      <div class="step-tip">
+        <div class="step-tip-label">🪄 プロンプト例</div>
+        <div class="step-tip-text">
+          「家族4人（大人2＋子ども2）で<br>ピーマン嫌いの子がいます。<br>1週間の献立を考えて」
+        </div>
+      </div>
+      <div class="step-example">
+        <p>📌 固定コメントの「魔法のコトバ」に<br>そのまま使えるテンプレを貼ってます</p>
+      </div>
+    </div>
+    <div class="step-footer">
+      <span class="step-footer-brand">@kuraudon.maho</span>
+      <span class="step-footer-nav">スワイプ →</span>
+    </div>
+  </div>
+
+  <!-- ────────────────────────────────
+    SLIDE 3 / ステップ2
+  ──────────────────────────────── -->
+  <p class="label">SLIDE 3 / ステップ2</p>
+  <div class="slide slide-step">
+    <div class="step-header">
+      <div class="step-num">02</div>
+      <div class="step-heading">冷蔵庫の残りを<br>追加するだけ</div>
+    </div>
+    <div class="step-body">
+      <div class="step-desc">
+        写真を撮るか、<br>食材名をコピペ
+      </div>
+      <div class="step-tip">
+        <div class="step-tip-label">🪄 プロンプト例</div>
+        <div class="step-tip-text">
+          「家にある食材：豚こま/キャベツ/<br>卵/豆腐/みそ/ごぼう<br>予算：3日で2500円」
+        </div>
+      </div>
+      <div class="step-example">
+        <p>💡 ざっくりでOK！完璧に書かなくても<br>AIが最適な組み合わせを提案してくれます</p>
+      </div>
+    </div>
+    <div class="step-footer">
+      <span class="step-footer-brand">@kuraudon.maho</span>
+      <span class="step-footer-nav">スワイプ →</span>
+    </div>
+  </div>
+
+  <!-- ────────────────────────────────
+    SLIDE 4 / ステップ3
+  ──────────────────────────────── -->
+  <p class="label">SLIDE 4 / ステップ3</p>
+  <div class="slide slide-step">
+    <div class="step-header">
+      <div class="step-num">03</div>
+      <div class="step-heading">買い物リストも<br>自動で出てくる</div>
+    </div>
+    <div class="step-body">
+      <div class="step-desc">
+        献立→買い物リストをそのままメモアプリへコピペ
+      </div>
+      <div class="step-tip">
+        <div class="step-tip-label">📋 出力される内容</div>
+        <div class="step-tip-text">
+          ①3日分の献立（朝/昼/夜）<br>
+          ②売り場別リスト（野菜/肉/乳製品…）<br>
+          ③家にある物で代用できるもの<br>
+          ④余り物を出さない使い回しプラン
+        </div>
+      </div>
+      <div class="step-example">
+        <p>🛒 そのままスーパーへ持っていくだけ！<br>買いすぎ・買い忘れがゼロになります</p>
+      </div>
+    </div>
+    <div class="step-footer">
+      <span class="step-footer-brand">@kuraudon.maho</span>
+      <span class="step-footer-nav">スワイプ →</span>
+    </div>
+  </div>
+
+  <!-- ────────────────────────────────
+    SLIDE 5 / まとめ＋CTA
+  ──────────────────────────────── -->
+  <p class="label">SLIDE 5 / まとめ＋次回予告</p>
+  <div class="slide slide-summary">
+    <div class="summary-header">
+      <p>📌 コピペ魔法のポイント3つ</p>
+    </div>
+    <div class="summary-body">
+      <div class="summary-item">
+        <div class="summary-icon">✅</div>
+        <div class="summary-text">家族構成は最初に1回だけ伝えればOK</div>
+      </div>
+      <div class="summary-item">
+        <div class="summary-icon">✅</div>
+        <div class="summary-text">食材はざっくりでもAIが補ってくれる</div>
+      </div>
+      <div class="summary-item">
+        <div class="summary-icon">✅</div>
+        <div class="summary-text">出来きた買い物リストはそのままコピペ</div>
+      </div>
+      <div class="summary-cta">
+        <div class="cta-line">📌 <span>あとで使うから保存</span></div>
+        <div class="cta-line">👀 <span>次の魔法も欲しい人はフォロー</span></div>
+        <div class="cta-line">💬 買い物の悩みどれ？<br>① 買いすぎる　② 買い忘れる　③ 予算オーバー</div>
+      </div>
+    </div>
+    <div class="summary-footer">@kuraudon.maho ｜ クラウドんのコピペ魔法図鑑</div>
+  </div>
+
+</body>
+
+</html>
